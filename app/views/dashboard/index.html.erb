@@ -1,0 +1,70 @@
+<% max_streak = @habits.map(&:streak).max || 0 %>
+
+<p class="lbl">Today's focus</p>
+<%= form_with model: @today, url: focus_day_path, method: :patch, data: { turbo: false, controller: "focus-scale" } do |f| %>
+  <%= f.text_area :focus_text,
+      placeholder: "Что самое важное сегодня?",
+      onblur: "this.form.requestSubmit()",
+      class: "focus-input",
+      rows: 2,
+      data: { focus_scale_target: "input", action: "input->focus-scale#scale" } %>
+<% end %>
+
+<div class="row row-2">
+  <div class="col">
+    <p class="lbl">Streak</p>
+    <div class="big-num"><%= max_streak %></div>
+    <p class="unit">days</p>
+  </div>
+
+  <div class="col" data-controller="pomodoro">
+    <p class="lbl">Pomodoro</p>
+    <div data-pomodoro-target="display" class="pomo-time">25:00</div>
+    <div class="matrix-rows" id="matrix" data-pomodoro-target="matrixContainer"></div>
+    <div class="pomo-btns">
+      <button type="button" data-action="click->pomodoro#toggle" data-pomodoro-target="startBtn" class="btn btn-primary">Start</button>
+      <button type="button" data-action="click->pomodoro#reset" class="btn">Reset</button>
+      <span data-pomodoro-target="session" class="pomo-session">Фокус: 25 мин</span>
+    </div>
+  </div>
+</div>
+<%= turbo_frame_tag "habits" do %>
+<p class="lbl mt-40">Habits</p>
+<% @habits.each do |habit| %>
+  <div class="habit-row">
+    <% if habit.completed_today? %>
+      <%= button_to "",
+          habit_habit_log_path(habit, habit.habit_logs.find_by(logged_at: Date.today)),
+          method: :delete,
+          class: "habit-circle-btn done" %>
+    <% else %>
+      <%= button_to "",
+          habit_habit_logs_path(habit),
+          method: :post,
+          class: "habit-circle-btn" %>
+    <% end %>
+    
+    <span class="habit-name <%= 'done' if habit.completed_today? %>"><%= habit.name %></span>
+    <div class="habit-actions">
+      <%= link_to "edit", edit_habit_path(habit), class: "habit-action" %>
+      <%= button_to "×", habit_path(habit), method: :delete, class: "habit-action" %>
+    </div>
+    <span class="habit-streak <%= 'active' if habit.streak > 0 %>"><%= habit.streak %> d</span>
+  </div>
+<% end %>
+<%= link_to "+ add habit", new_habit_path, class: "add-habit" %>
+<% end %>
+
+<p class="lbl mt-40">This week</p>
+<div class="week-chart">
+  <% (6.days.ago.to_date..Date.today).each do |day| %>
+    <% count = @week_logs[day] || 0 %>
+    <% max = [@week_logs.values.max || 1, 1].max %>
+    <% height_pct = max > 0 ? (count.to_f / max * 100).round : 0 %>
+    <% is_today = day == Date.today %>
+    <div class="wbar-wrap">
+      <div class="wbar <%= 'filled' if count > 0 %> <%= 'today' if is_today %>" style="height: <%= [ height_pct, 4 ].max %>%;"></div>
+      <span class="wday <%= 'today' if is_today %>"><%= day.strftime("%a") %></span>
+    </div>
+  <% end %>
+</div>

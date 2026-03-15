@@ -1,0 +1,443 @@
+/*
+ * Focus OS — design system
+ * No borders, no cards, no border-radius, no box-shadow.
+ * Structure by spacing and typography only.
+ */
+
+:root {
+  --bg: #080808;
+  --text: #E8E8E8;
+  --text-dim: #7e7e7e;
+  --text-muted: #5b5b5b;
+  --white: #ffffff;
+  --block-lit: #C8C8C8;
+  --block-off: #141414;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "JetBrains Mono", monospace;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+textarea,
+input,
+button {
+  font-family: inherit;
+}
+
+/* Layout */
+.page {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 32px 28px;
+}
+
+/* Topbar */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 48px;
+}
+
+.topbar-logo {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.topbar-nav {
+  display: flex;
+  gap: 24px;
+}
+
+.topbar-nav a {
+  font-size: 9px;
+  color: var(--text-dim);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.topbar-nav a:hover {
+  color: var(--text);
+}
+
+.topbar-date {
+  font-size: 9px;
+  color: #333;
+  letter-spacing: 0.15em;
+}
+
+/* Typography */
+.lbl {
+  font-size: 8px;
+  letter-spacing: 0.25em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.big-num {
+  font-size: 64px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+
+.unit {
+  font-size: 9px;
+  color: var(--text-dim);
+  letter-spacing: 0.2em;
+  margin-top: 8px;
+}
+
+/* Grid */
+.row {
+  display: grid;
+  margin-top: 40px;
+}
+
+.row-2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.col {
+  padding-right: 32px;
+}
+
+.col:last-child {
+  padding-right: 0;
+}
+
+/* Focus input */
+.focus-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-weight: 700;
+  color: var(--text);
+  width: 100%;
+  resize: none;
+  overflow: hidden;
+  line-height: 1.1;
+  padding: 0;
+  caret-color: var(--white);
+  display: block;
+  font-size: 64px; /* scaled down by JS as user types */
+}
+
+.focus-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Pomodoro */
+.pomo-time {
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  margin-bottom: 14px;
+}
+
+.matrix-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 14px;
+}
+
+.matrix-row {
+  display: flex;
+  gap: 2px;
+}
+
+.mb {
+  width: 8px;
+  height: 8px;
+  background: var(--block-off);
+  flex-shrink: 0;
+  transition: background 0.06s;
+}
+
+.mb.lit {
+  background: var(--block-lit);
+}
+
+.mb.dim {
+  background: #303030;
+}
+
+.pomo-btns {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.pomo-session {
+  font-size: 8px;
+  color: var(--text-muted);
+  letter-spacing: 0.15em;
+  margin-left: auto;
+}
+
+/* Buttons */
+.btn {
+  font-family: inherit;
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  outline: 1px solid var(--text-muted);
+}
+
+.btn-primary {
+  outline-color: #555;
+  color: #888;
+}
+
+.btn:hover {
+  color: var(--text);
+}
+
+/* Streak chart */
+.streak-mini {
+  display: flex;
+  gap: 2px;
+  margin-top: 14px;
+  align-items: flex-end;
+  height: 20px;
+}
+
+.s-bar {
+  width: 5px;
+  background: var(--text-muted);
+}
+
+.s-bar.filled {
+  background: #555;
+}
+
+.s-bar.today {
+  background: var(--text);
+}
+
+/* Habits */
+.habit-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  cursor: pointer;
+}
+
+.habit-circle {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid var(--text-muted);
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+
+.habit-circle.done {
+  background: var(--text);
+  border-color: var(--text);
+}
+
+.habit-name {
+  flex: 1;
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 0.05em;
+}
+
+.habit-name.done {
+  color: var(--text);
+}
+
+.habit-streak {
+  font-size: 8px;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+.habit-streak.active {
+  color: #383838;
+}
+
+.add-habit {
+  font-size: 8px;
+  color: var(--text-muted);
+  letter-spacing: 0.2em;
+  margin-top: 12px;
+  cursor: pointer;
+}
+
+.add-habit:hover {
+  color: #383838;
+}
+
+/* Habit row as form (button_to) */
+.habit-row form {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.habit-row .habit-circle-btn {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid var(--text-muted);
+  flex-shrink: 0;
+  cursor: pointer;
+  background: transparent;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0;
+  transition: all 0.15s;
+}
+
+.habit-row .habit-circle-btn.done {
+  background: var(--text);
+  border-color: var(--text);
+}
+
+/* Week chart */
+.week-chart {
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+  height: 32px;
+  margin: 10px 0 6px;
+}
+
+.wbar-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.wbar {
+  width: 100%;
+  background: var(--block-off);
+}
+
+.wbar.filled {
+  background: #2A2A2A;
+}
+
+.wbar.today {
+  background: var(--text);
+}
+
+.wday {
+  font-size: 7px;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+.wday.today {
+  color: #555;
+}
+
+/* Flash / notice */
+.notice {
+  font-size: 9px;
+  color: #383838;
+  letter-spacing: 0.15em;
+  margin-bottom: 24px;
+}
+
+/* Forms */
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-control {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--text-muted);
+  outline: none;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  padding: 8px 0;
+  width: 100%;
+  letter-spacing: 0.05em;
+}
+
+.form-control:focus {
+  border-bottom-color: #555;
+}
+
+select.form-control option {
+  background: var(--bg);
+}
+
+/* Page title (habits index, new, edit) */
+.page-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  margin-bottom: 24px;
+}
+
+/* Habits index — edit/delete links */
+.habit-row .link-icon {
+  font-size: 8px;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+.habit-row .link-icon:hover {
+  color: var(--text);
+}
+
+/* Form submit */
+.form-actions {
+  margin-top: 24px;
+}
+
+.mt-12 {
+  margin-top: 12px;
+}
+
+.mt-40 {
+  margin-top: 40px;
+}
+
+.form-control[type="color"] {
+  padding: 4px 0;
+  max-width: 48px;
+  height: 32px;
+  cursor: pointer;
+  border-bottom: none;
+}
+.habit-actions { opacity: 0; transition: opacity 0.15s; }
+.habit-row:hover .habit-actions { opacity: 1; }

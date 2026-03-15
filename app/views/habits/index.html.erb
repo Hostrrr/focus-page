@@ -1,0 +1,24 @@
+<h1 class="page-title">Habits</h1>
+
+<% @habits.each do |habit| %>
+  <div class="habit-row">
+    <% if habit.completed_today? %>
+      <%= button_to "",
+          habit_habit_log_path(habit, habit.habit_logs.find_by(logged_at: Date.today)),
+          method: :delete,
+          class: "habit-circle-btn done" %>
+    <% else %>
+      <%= button_to "",
+          habit_habit_logs_path(habit),
+          method: :post,
+          class: "habit-circle-btn" %>
+    <% end %>
+    <span class="habit-name <%= 'done' if habit.completed_today? %>"><%= habit.name %></span>
+    <span class="habit-streak <%= 'active' if habit.streak > 0 %>"><%= habit.streak %> d</span>
+    <%= link_to "edit", edit_habit_path(habit), class: "link-icon" %>
+    <%= link_to "del", habit_path(habit),
+        data: { turbo_method: :delete, turbo_confirm: "Удалить привычку?" },
+        class: "link-icon" %>
+  </div>
+<% end %>
+<%= link_to "+ add habit", new_habit_path, class: "add-habit" %>

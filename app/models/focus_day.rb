@@ -1,0 +1,2 @@
+class FocusDay < ApplicationRecord
+end
